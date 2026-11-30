@@ -1,81 +1,21 @@
-(function () {
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
- 
-    // DOM Elements
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.textContent = isOpen ? "×" : "☰";
+  });
 
-
-    const root = document.documentElement;
-    const themeButton = document.getElementById("theme");
-
-
-
-    // Get Saved Theme
-
-
-    let savedTheme = null;
-
-    try {
-        savedTheme = localStorage.getItem("theme");
-    } catch (error) {
-        savedTheme = null;
-    }
-
-
-
-    // Determine Initial Theme
-
-
-    const preferredTheme =
-        savedTheme ||
-        (
-            matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light"
-        );
-
-
-
-    // Set Theme
-
-
-    function setTheme(theme) {
-
-        root.setAttribute("data-theme", theme);
-
-        themeButton.textContent =
-            theme === "dark"
-                ? "Light"
-                : "Dark";
-
-        try {
-            localStorage.setItem("theme", theme);
-        } catch (error) {
-            // Ignore localStorage errors
-        }
-    }
-
-
-    // Initialize Theme
-  
-
-    setTheme(preferredTheme);
-
-
-    
-    // Theme Toggle
-    
-
-    themeButton.addEventListener("click", function () {
-
-        const currentTheme =
-            root.getAttribute("data-theme");
-
-        const nextTheme =
-            currentTheme === "dark"
-                ? "light"
-                : "dark";
-
-        setTheme(nextTheme);
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
     });
+  });
+}
 
-})();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
